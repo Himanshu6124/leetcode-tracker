@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeetCode Daily Tracker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">LeetCode Daily Tracker</p>
+          <h1>Daily dashboard</h1>
+          <p class="subtext" id="statusText">Loading your latest submissions...</p>
+        </div>
+        <div class="hero-actions">
+          <a class="chip" id="openLeetCode" target="_blank" rel="noreferrer">Open</a>
+          <button id="refreshButton" type="button">Refresh</button>
+        </div>
+      </header>
+
+      <section class="stats">
+        <article class="stat-card">
+          <span class="stat-label">Submissions</span>
+          <strong class="stat-value" id="totalSubmissions">0</strong>
+        </article>
+        <article class="stat-card accent">
+          <span class="stat-label">Accepted</span>
+          <strong class="stat-value" id="acceptedSubmissions">0</strong>
+        </article>
+        <article class="stat-card calm">
+          <span class="stat-label">Streak</span>
+          <strong class="stat-value" id="streakValue">0</strong>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Accepted today</h2>
+          <div class="panel-meta">
+            <label class="goal">
+              <span>Goal</span>
+              <input id="goalInput" inputmode="numeric" pattern="[0-9]*" type="number" min="0" step="1" />
+            </label>
+            <span class="muted" id="goalStatus"></span>
+          </div>
+        </div>
+        <ul class="problem-list" id="acceptedList">
+          <li class="empty">No accepted submissions yet today.</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Last 30 days</h2>
+          <span class="muted" id="timezoneLabel"></span>
+        </div>
+        <div class="weekly" id="weeklyCard" aria-label="Weekly summary"></div>
+        <div class="heatmap" id="heatmap" aria-label="Submission heatmap"></div>
+        <ul class="history-list" id="historyList"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
