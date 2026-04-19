@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeetCode Daily Tracker - Privacy Policy</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #fbf8f3;
+        --panel: #ffffff;
+        --text: #1c1713;
+        --muted: rgba(28, 23, 19, 0.62);
+        --border: rgba(28, 23, 19, 0.10);
+      }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      main {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 28px 18px;
+      }
+      article {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 22px;
+      }
+      p,
+      li {
+        color: var(--muted);
+        line-height: 1.55;
+      }
+      ul {
+        padding-left: 18px;
+      }
+      code {
+        color: var(--text);
+        background: rgba(28, 23, 19, 0.04);
+        padding: 2px 6px;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article>
+        <h1>Privacy Policy</h1>
+        <p>
+          LeetCode Daily Tracker is a browser extension with a single purpose: showing your daily LeetCode submission stats
+          (submitted/accepted), streak, and recent history.
+        </p>
+        <ul>
+          <li>
+            <strong>Data accessed:</strong> your LeetCode submissions data via <code>https://leetcode.com/api/submissions/</code>
+            using the browser session you are already signed into.
+          </li>
+          <li>
+            <strong>Where data is stored:</strong> locally on your device in <code>chrome.storage.local</code> (counts, history, settings).
+          </li>
+          <li>
+            <strong>Data sharing:</strong> no data is sold or shared with third parties. The extension does not run its own server.
+          </li>
+          <li>
+            <strong>Authentication:</strong> the extension does not ask for your password. It relies on your existing LeetCode login in Chrome.
+          </li>
+          <li>
+            <strong>Controls:</strong> uninstalling the extension removes its local data; you can also clear extension data from Chrome settings.
+          </li>
+        </ul>
+        <p>Last updated: 2026-04-18</p>
+      </article>
+    </main>
+  </body>
+</html>
+

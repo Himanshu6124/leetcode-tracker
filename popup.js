@@ -11,6 +11,8 @@ const elements = {
   streakValue: document.querySelector("#streakValue"),
   timezoneLabel: document.querySelector("#timezoneLabel"),
   totalSubmissions: document.querySelector("#totalSubmissions"),
+  weeklyCard: document.querySelector("#weeklyCard"),
+  privacyLink: document.querySelector("#privacyLink"),
 };
 
 elements.refreshButton.addEventListener("click", async () => {
@@ -55,7 +57,7 @@ function renderState(state) {
   const today = state?.today || {
     totalSubmissions: 0,
     acceptedSubmissions: 0,
-    acceptedTitles: [],
+    acceptedProblems: [],
   };
   const history = Array.isArray(state?.history) ? state.history : [];
   const derived = state?.derived || { streak: 0, bestStreak: 0, acceptedDaysLast30: 0 };
@@ -67,6 +69,7 @@ function renderState(state) {
   elements.timezoneLabel.textContent = state?.browserTimeZone || "";
   elements.goalInput.value = String(goal);
   elements.openLeetCode.href = "https://leetcode.com/";
+  elements.privacyLink.href = chrome.runtime.getURL("privacy.html");
 
   if (state?.authState === "signed-out") {
     elements.statusText.textContent =
@@ -87,21 +90,44 @@ function renderState(state) {
   }
 
   renderGoalStatus(today.acceptedSubmissions || 0, goal, derived);
-  renderAcceptedTitles(today.acceptedTitles || []);
+  renderAcceptedProblems(today.acceptedProblems || today.acceptedTitles || []);
+  renderWeeklySummary(history, goal);
   renderHeatmap(history);
   renderHistory(history);
 }
 
-function renderAcceptedTitles(titles) {
-  if (!titles.length) {
+function renderAcceptedProblems(items) {
+  const problems = normalizeAcceptedItems(items);
+  if (!problems.length) {
     elements.acceptedList.innerHTML =
       '<li class="empty is-empty">No accepted submissions yet today.</li>';
     return;
   }
 
-  elements.acceptedList.innerHTML = titles
-    .map((title) => `<li><span class="problem-title">${escapeHtml(title)}</span></li>`)
+  elements.acceptedList.innerHTML = problems
+    .map((p) => {
+      const title = escapeHtml(p.title);
+      const href = p.slug
+        ? `https://leetcode.com/problems/${encodeURIComponent(p.slug)}/`
+        : "https://leetcode.com/problemset/";
+      return `<li><a class="problem-link" href="${href}" target="_blank" rel="noreferrer"><span class="problem-title">${title}</span></a></li>`;
+    })
     .join("");
+}
+
+function normalizeAcceptedItems(items) {
+  const out = [];
+  for (const it of items || []) {
+    if (typeof it === "string") {
+      out.push({ title: it || "Unknown problem", slug: null });
+      continue;
+    }
+    out.push({
+      title: String(it?.title || "Unknown problem"),
+      slug: it?.slug ? String(it.slug) : null,
+    });
+  }
+  return out;
 }
 
 function renderGoalStatus(acceptedToday, goal, derived) {
@@ -121,6 +147,27 @@ function renderGoalStatus(acceptedToday, goal, derived) {
   const streak = Number(derived?.streak || 0);
   elements.goalStatus.textContent = `${remaining} to go${streak ? ` • ${streak}d streak` : ""}`;
   elements.goalStatus.className = "muted";
+}
+
+function renderWeeklySummary(history, goal) {
+  const last7 = history.slice(0, 7);
+  const accepted = last7.reduce((acc, d) => acc + Number(d.acceptedSubmissions || 0), 0);
+  const submitted = last7.reduce((acc, d) => acc + Number(d.totalSubmissions || 0), 0);
+  const activeDays = last7.reduce((acc, d) => acc + (Number(d.acceptedSubmissions || 0) > 0 ? 1 : 0), 0);
+  const goalDays =
+    goal > 0
+      ? last7.reduce((acc, d) => acc + (Number(d.acceptedSubmissions || 0) >= goal ? 1 : 0), 0)
+      : 0;
+
+  elements.weeklyCard.innerHTML = [
+    card("Accepted (7d)", String(accepted)),
+    card("Submitted (7d)", String(submitted)),
+    card(goal > 0 ? "Goal days (7d)" : "Active days (7d)", String(goal > 0 ? goalDays : activeDays)),
+  ].join("");
+}
+
+function card(label, value) {
+  return `<div class="weekly-card"><span class="weekly-label">${escapeHtml(label)}</span><span class="weekly-value">${escapeHtml(value)}</span></div>`;
 }
 
 function renderHeatmap(history) {
@@ -201,7 +248,7 @@ function formatDay(dayKey) {
 }
 
 function escapeHtml(value) {
-  return value
+  return String(value)
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")

@@ -311,6 +311,28 @@ button:disabled {
   text-decoration: underline;
 }
 
+.footer {
+  margin-top: 10px;
+  padding: 2px 2px 0;
+}
+
+.footer-text {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.footer-link {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(28, 23, 19, 0.25);
+}
+
+.footer-link:hover {
+  border-bottom-color: rgba(28, 23, 19, 0.55);
+}
+
 .cell {
   width: 100%;
   aspect-ratio: 1 / 1;

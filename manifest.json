@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "LeetCode Daily Tracker",
-  "description": "Track your daily LeetCode submissions and accepted solves from the browser.",
+  "description": "Daily LeetCode dashboard: submissions, accepted, streak, weekly stats, and a 30-day heatmap.",
   "version": "1.0.0",
   "permissions": [
     "storage",
